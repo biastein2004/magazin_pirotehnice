@@ -28,3 +28,13 @@ DIAGRAMA: diagrama_er.png
 CUM SE FOLOSESTE
 - Admin: login_admin.php -> adaugă / editează / șterge produse.
 - Magazin: categorii -> produse -> Adaugă în coș (necesită login) -> cart.php.
+
+COȘ DE CUMPĂRĂTURI (tbl_cart)
+- add_to_cart.php: validează product_id și quantity, inserează în tbl_cart;
+  dacă produsul e deja în coș, mărește cantitatea. Vizitatorul nelogat este
+  trimis la login.php, iar selecția lui se păstrează până la autentificare.
+- cart.php: produsele clientului, subtotaluri, total, actualizare cantitate,
+  ștergere produs, golire coș, continuă cumpărăturile, logout.
+- update_cart.php, remove_from_cart.php, empty_cart.php: acțiunile coșului.
+- DBController.php: conexiunea la baza magazin2 (model laborator).
+- Clientul logat este identificat prin $_SESSION['user_id'].
