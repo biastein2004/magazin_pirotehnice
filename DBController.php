@@ -1,5 +1,5 @@
 <?php
-// Conexiunea la baza de date (model laborator, adaptat pentru magazin2)
+
 class DBController {
     private $host = "localhost";
     private $user = "root";
@@ -9,21 +9,20 @@ class DBController {
 
     function __construct() {
         try {
-            $this->conn = new PDO(
-                "mysql:host={$this->host};dbname={$this->database};charset=utf8mb4",
-                $this->user, $this->password,
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-                ]
+            $this->conn = new PDO("mysql:host={$this->host};dbname={$this->database};charset=utf8mb4",
+            $this->user, $this->password,
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+            ]
             );
         } catch (PDOException $e) {
             die("Eroare la conectare: " . $e->getMessage());
         }
     }
 
-    // pentru SELECT
-    public function getDBResult($query, $params = []) {
+    public function getDBResult($query, $params = []) 
+    {
         try {
             $stmt = $this->conn->prepare($query);
             $stmt->execute($params);
@@ -33,8 +32,8 @@ class DBController {
         }
     }
 
-    // pentru INSERT / UPDATE / DELETE
-    public function updateDB($query, $params = []) {
+    public function updateDB($query, $params = []) 
+    {
         try {
             $stmt = $this->conn->prepare($query);
             $stmt->execute($params);
