@@ -12,3 +12,11 @@ Utilizator (client)
 Username: client1
 Email: client1@test.ro
 Parolă: Test1234
+
+Username: client2
+Email: client2@gmail.ro
+Parolă: 1234
+
+Username: firma1
+Email: firma1@gmail.ro
+Parolă: 1234
